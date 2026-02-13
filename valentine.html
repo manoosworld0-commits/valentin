@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Arshuuuuuu💞 Valentine ❤️</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff4e8b, #ff8ecf);
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+}
+
+.card {
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    width: 400px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    position: relative;
+}
+
+h2 {
+    color: #ff2e6d;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 15px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+}
+
+#yesBtn {
+    background: #ff2e6d;
+    color: #fff;
+}
+
+#noBtn {
+    background: #ff9999;
+    color: #fff;
+    position: relative;
+}
+
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: float 3s linear infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(-800px);}
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <h2 id="question">Arshuuuuuu💞, will you be my Valentine? ❤️</h2>
+  <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" width="120"><br><br>
+  <button id="yesBtn">Yes ❤️</button>
+  <button id="noBtn">No ❌</button>
+</div>
+
+<script>
+let yesBtn = document.getElementById("yesBtn");
+let noBtn = document.getElementById("noBtn");
+let card = document.getElementById("card");
+let question = document.getElementById("question");
+
+let clickCount = 0;
+let yesSize = 16;
+
+// Messages that appear on "No" clicks
+let noTexts = [
+  "Think again 💔",
+  "I am hurting 😢",
+  "Please? 🥺",
+  "Don't say No 😭",
+  "Okay… I am crying now 😭"
+];
+
+// Move "No" button away on hover
+noBtn.addEventListener("mouseover", function() {
+    let x = Math.random() * 250 - 125;
+    let y = Math.random() * 100 - 50;
+    noBtn.style.transform = `translate(${x}px,${y}px)`;
+});
+
+// When "No" is clicked, change text and grow "Yes" button
+noBtn.addEventListener("click", function() {
+    if(clickCount < noTexts.length){
+        noBtn.innerText = noTexts[clickCount];
+    }
+    yesSize += 8;
+    yesBtn.style.fontSize = yesSize + "px";
+    yesBtn.style.padding = "15px 30px";
+    clickCount++;
+});
+
+// When "Yes" is clicked, show success message and floating hearts
+yesBtn.addEventListener("click", function() {
+    card.innerHTML = `
+      <h2>Yay! Arshuuuuuu💞 said Yes ❤️</h2>
+      <img src="https://media.giphy.com/media/3oz8xAFtqoOUUrsh7W/giphy.gif" width="150"><br>
+      <p>You made me the happiest 🥰</p>
+    `;
+
+    // Floating hearts animation
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "0px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+    }, 300);
+});
+</script>
+
+</body>
+</html>
